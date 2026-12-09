@@ -16,12 +16,30 @@ function getFlag(name) {
 
 function localPreCheckJson(doc) {
   const inv = doc.invoice || doc;
+  const profile = doc.target_profile || "peppol-bis-3.0";
   const issues = [];
   if (!inv.number) issues.push("BR-02: Missing invoice.number (BT-1)");
-  if (!inv.issue_date || !/^\d{4}-\d{2}-\d{2}$/.test(inv.issue_date)) issues.push("BR-03: Missing/invalid YYYY-MM-DD invoice.issue_date (BT-2)");
-  if (!inv.seller || !inv.seller.vat_id) issues.push("BR-CO-09: Missing seller.vat_id (BT-31)");
-  if (!inv.buyer || !inv.buyer.endpoint_id) issues.push("PEPPOL-EN16931-R010: Missing buyer.endpoint_id (BT-49)");
-  if (!Array.isArray(inv.lines) || inv.lines.length === 0) issues.push("BR-16: Invoice must have at least 1 line item");
+  if (!inv.issue_date || !/^\d{4}-\d{2}-\d{2}$/.test(inv.issue_date)) {
+    issues.push("BR-03: Missing/invalid YYYY-MM-DD invoice.issue_date (BT-2)");
+  }
+  if (!inv.seller || (!inv.seller.vat_id && !inv.seller.tax_registration_id)) {
+    issues.push("BR-DE-16 / BR-S-02: Missing seller.vat_id (BT-31) or seller.tax_registration_id (BT-32 Steuernummer)");
+  }
+  if (profile === "xrechnung-3.0.2") {
+    const c = (inv.seller && inv.seller.contact) || {};
+    if (!c.name || !c.phone || !c.email) {
+      issues.push("BR-DE-02: XRechnung 3.0.2 mandates seller.contact.{name, phone, email} (BG-6)");
+    }
+    if (!inv.buyer_reference) {
+      issues.push("BR-DE-15: XRechnung 3.0.2 mandates invoice.buyer_reference (BT-10 / Leitweg-ID)");
+    }
+  }
+  if (!inv.buyer || !inv.buyer.endpoint_id) {
+    issues.push("PEPPOL-EN16931-R010: Missing buyer.endpoint_id (BT-49)");
+  }
+  if (!Array.isArray(inv.lines) || inv.lines.length === 0) {
+    issues.push("BR-16: Invoice must have at least 1 line item");
+  }
   return issues;
 }
 
@@ -52,7 +70,7 @@ async function main() {
     const parsed = JSON.parse(raw);
     const issues = localPreCheckJson(parsed);
     if (issues.length === 0) {
-      console.log("[LOCAL PRECHECK PASS] Basic BT fields present. Run `convert --key ISPEC-...` for full Schematron BR-DE/Peppol validation & UBL 2.1 XML compilation.");
+      console.log("[LOCAL PRECHECK PASS] Core BT/BR-DE fields present. Run `convert --key ISPEC-...` for full Schematron validation & UBL 2.1 XML compilation.");
       console.log("Get an instant $9/mo API key -> https://buy.polar.sh/polar_cl_oB1D7unAGjreCKltt7Zbsk95pKOgMaBj337IT3h3v8h");
       return;
     }

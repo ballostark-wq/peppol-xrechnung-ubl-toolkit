@@ -1,30 +1,272 @@
 {
-  "name": "Stripe Invoice Paid -> XRechnung 3.0.2 & Peppol UBL 2.1 XML",
+  "name": "Stripe Invoice Paid -> XRechnung 3.0.2 & Peppol UBL 2.1 XML (InvoiceSpec Edge)",
   "nodes": [
     {
-      "name": "Stripe Trigger",
-      "type": "n8n-nodes-base.stripeTrigger",
       "parameters": {
-        "events": [
-          "invoice.paid"
-        ]
-      }
+        "content": "## InvoiceSpec Edge — Stateless EU E-Invoicing Pipeline\n1. Set environment variable `INVOICESPEC_API_KEY` (or paste your key in the HTTP Request node).\n2. Get an instant **$9/mo** Developer API Key (2,500 calls/mo, 0-byte retention): https://buy.polar.sh/polar_cl_oB1D7unAGjreCKltt7Zbsk95pKOgMaBj337IT3h3v8h\n3. Interactive Browser Debugger: https://invoicespec-edge.pages.dev",
+        "height": 190,
+        "width": 540
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        80
+      ]
     },
     {
-      "name": "InvoiceSpec Edge Compile & Validate",
-      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "stripe-invoice-paid",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Stripe Invoice Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        320
+      ],
+      "webhookId": "invoicespec-stripe-invoice-paid"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalizes Stripe `invoice.paid` webhook (including zero-decimal KRW/JPY & negative discount lines)\n// into EN 16931 / German XRechnung 3.0.2 JSON for InvoiceSpec Edge (/api/v1/convert)\nconst ZERO_DEC = new Set(['BIF','CLP','DJF','GNF','JPY','KMF','KRW','MGA','PYG','RWF','UGX','VND','VUV','XAF','XOF','XPF']);\nconst body = $input.first().json.body || $input.first().json;\nconst inv = (body.data && body.data.object) ? body.data.object : body;\nconst cur = String(inv.currency || 'eur').toUpperCase();\nconst div = ZERO_DEC.has(cur) ? 1 : 100;\nconst meta = inv.metadata || {};\nconst targetProfile = meta.einvoice_profile || 'xrechnung-3.0.2';\nconst issueTs = inv.status_transitions?.finalized_at || inv.created || Math.floor(Date.now() / 1000);\nconst issueDate = new Date(issueTs * 1000).toISOString().slice(0, 10);\nconst dueTs = inv.due_date || (issueTs + 30 * 86400);\nconst dueDate = new Date(dueTs * 1000).toISOString().slice(0, 10);\n\nconst rawLines = inv.lines?.data || [\n  { id: '1', description: 'Enterprise SaaS Subscription', quantity: 1, amount: 120000, tax_rates: [{ percentage: 19 }] }\n];\n\nconst lines = rawLines.map((ln, idx) => {\n  const rawQty = Number(ln.quantity || 1);\n  const lineMajor = Number(ln.amount || 0) / div;\n  // EN 16931 BR-27: unit price MUST be >= 0; represent discounts via negative quantity\n  const unitAbs = Math.abs(lineMajor / (rawQty || 1));\n  const signedQty = lineMajor < 0 ? -Math.abs(rawQty) : Math.abs(rawQty);\n  const rate = ln.tax_rates?.[0]?.percentage ?? Number(meta.default_vat_rate ?? 19);\n  const vatCat = rate === 0 ? (meta.vat_category || 'AE') : 'S';\n  return {\n    id: String(idx + 1),\n    name: ln.description || `Line Item #${idx + 1}`,\n    quantity: signedQty,\n    unit_code: 'C62',\n    net_unit_price: Math.round((unitAbs + Number.EPSILON) * 100) / 100,\n    vat_category: vatCat,\n    vat_rate: rate\n  };\n});\n\nreturn [{\n  json: {\n    target_profile: targetProfile,\n    invoice: {\n      number: inv.number || inv.id || 'XR-2027-0001',\n      issue_date: issueDate,\n      due_date: dueDate,\n      currency: cur,\n      buyer_reference: meta.leitweg_id || meta.buyer_reference || '04011000-12345-03',\n      seller: {\n        name: meta.seller_name || 'Your SaaS GmbH',\n        vat_id: meta.seller_vat_id || 'DE298417523',\n        endpoint_id: { scheme: meta.seller_eas_scheme || '9930', value: meta.seller_eas_id || 'DE298417523' },\n        address: {\n          street: meta.seller_street || 'Friedrichstrasse 114',\n          city: meta.seller_city || 'Berlin',\n          postal_code: meta.seller_zip || '10117',\n          country: meta.seller_country || 'DE'\n        },\n        contact: {\n          name: meta.seller_contact_name || 'Billing Desk',\n          phone: meta.seller_contact_phone || '+49-30-5550192',\n          email: meta.seller_contact_email || 'billing@example.de'\n        }\n      },\n      buyer: {\n        name: inv.customer_name || meta.buyer_name || 'Munich Industrial Systems AG',\n        vat_id: inv.customer_tax_ids?.[0]?.value || meta.buyer_vat_id || 'DE812495310',\n        endpoint_id: {\n          scheme: meta.buyer_eas_scheme || '0204',\n          value: meta.buyer_eas_id || meta.leitweg_id || '04011000-12345-03'\n        },\n        address: {\n          street: inv.customer_address?.line1 || 'Leopoldstrasse 48',\n          city: inv.customer_address?.city || 'Muenchen',\n          postal_code: inv.customer_address?.postal_code || '80802',\n          country: inv.customer_address?.country || 'DE'\n        }\n      },\n      payment: {\n        means_code: '58',\n        iban: meta.seller_iban || 'DE89370400440532013000'\n      },\n      lines\n    }\n  }\n}];"
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Map Stripe to EN 16931 JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        320
+      ]
+    },
+    {
       "parameters": {
         "method": "POST",
         "url": "https://invoicespec-edge.pages.dev/api/v1/convert",
+        "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "X-License-Key",
-              "value": "ISPEC-YOUR-KEY"
+              "value": "={{ $env.INVOICESPEC_API_KEY || 'ISPEC-YOUR-KEY' }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
             }
           ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "InvoiceSpec Edge Compile & Validate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        320
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-valid-ubl",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Is UBL 2.1 Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        950,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Attaches compiled UBL 2.1 XML as a binary file ready for Email / S3 / Peppol Access Point\nconst item = $input.first().json;\nconst xmlString = item.xml || '';\nconst invNum = ($('Map Stripe to EN 16931 JSON').first().json.invoice?.number || 'invoice').replace(/[^A-Za-z0-9_-]/g, '_');\nreturn [{\n  json: {\n    status: 'READY_FOR_DISPATCH',\n    invoice_number: invNum,\n    profile: item.profile,\n    ruleset_version: item.ruleset_version,\n    summary: item.summary\n  },\n  binary: {\n    ubl_xml: {\n      data: Buffer.from(xmlString, 'utf8').toString('base64'),\n      mimeType: 'application/xml',\n      fileName: `${invNum}-xrechnung.xml`,\n      fileExtension: 'xml'\n    }\n  }\n}];"
+      },
+      "id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "name": "Build UBL .xml Binary Attachment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1210,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Formats actionable EN 16931 / BR-DE Schematron fix hints for Slack or Billing Ops alert\nconst res = $input.first().json;\nconst findings = Array.isArray(res.findings) ? res.findings : [];\nconst report = findings.map(f => `[${f.rule_id} / ${f.business_term}] ${f.json_path}: ${f.message} -> Fix: ${f.fix_hint}`).join('\\n');\nreturn [{\n  json: {\n    status: 'SCHEMATRON_REJECTED',\n    http_error: res.error || null,\n    fatal_count: res.summary?.fatal_count ?? findings.length,\n    actionable_report: report || (res.error || 'Check X-License-Key subscription status at https://invoicespec-edge.pages.dev')\n  }\n}];"
+      },
+      "id": "a1b2c3d4-0007-4000-8000-000000000007",
+      "name": "Format Schematron Fix Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1210,
+        430
+      ]
+    }
+  ],
+  "connections": {
+    "Stripe Invoice Webhook": {
+      "main": [
+        [
+          {
+            "node": "Map Stripe to EN 16931 JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Stripe to EN 16931 JSON": {
+      "main": [
+        [
+          {
+            "node": "InvoiceSpec Edge Compile & Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "InvoiceSpec Edge Compile & Validate": {
+      "main": [
+        [
+          {
+            "node": "Is UBL 2.1 Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is UBL 2.1 Valid?": {
+      "main": [
+        [
+          {
+            "node": "Build UBL .xml Binary Attachment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Schematron Fix Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {
+    "Stripe Invoice Webhook": [
+      {
+        "json": {
+          "body": {
+            "type": "invoice.paid",
+            "data": {
+              "object": {
+                "id": "in_1QX92KLkdIwHu7ix",
+                "number": "XR-2027-0199",
+                "currency": "eur",
+                "created": 1796860800,
+                "customer_name": "Munich Industrial Systems AG",
+                "customer_tax_ids": [
+                  {
+                    "type": "eu_vat",
+                    "value": "DE812495310"
+                  }
+                ],
+                "customer_address": {
+                  "line1": "Leopoldstrasse 48",
+                  "city": "Muenchen",
+                  "postal_code": "80802",
+                  "country": "DE"
+                },
+                "metadata": {
+                  "einvoice_profile": "xrechnung-3.0.2",
+                  "leitweg_id": "04011000-12345-03",
+                  "seller_name": "CloudOps Berlin GmbH",
+                  "seller_vat_id": "DE298417523"
+                },
+                "lines": {
+                  "data": [
+                    {
+                      "description": "Enterprise Observability SaaS (19% VAT)",
+                      "quantity": 1,
+                      "amount": 120000,
+                      "tax_rates": [
+                        {
+                          "percentage": 19
+                        }
+                      ]
+                    },
+                    {
+                      "description": "Printed Compliance Manual (7% VAT)",
+                      "quantity": 2,
+                      "amount": 5000,
+                      "tax_rates": [
+                        {
+                          "percentage": 7
+                        }
+                      ]
+                    },
+                    {
+                      "description": "Annual Commit Discount",
+                      "quantity": 1,
+                      "amount": -10000,
+                      "tax_rates": [
+                        {
+                          "percentage": 19
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
         }
       }
-    }
-  ]
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
 }
