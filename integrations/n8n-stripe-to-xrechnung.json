@@ -1,0 +1,30 @@
+{
+  "name": "Stripe Invoice Paid -> XRechnung 3.0.2 & Peppol UBL 2.1 XML",
+  "nodes": [
+    {
+      "name": "Stripe Trigger",
+      "type": "n8n-nodes-base.stripeTrigger",
+      "parameters": {
+        "events": [
+          "invoice.paid"
+        ]
+      }
+    },
+    {
+      "name": "InvoiceSpec Edge Compile & Validate",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "POST",
+        "url": "https://invoicespec-edge.pages.dev/api/v1/convert",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-License-Key",
+              "value": "ISPEC-YOUR-KEY"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

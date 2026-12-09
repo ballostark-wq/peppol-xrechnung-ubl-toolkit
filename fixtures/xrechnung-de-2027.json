@@ -1,0 +1,57 @@
+{
+  "target_profile": "xrechnung-3.0.2",
+  "invoice": {
+    "number": "INV-2027-0042",
+    "issue_date": "2027-01-04",
+    "currency": "EUR",
+    "buyer_reference": "04011000-12345-03",
+    "seller": {
+      "name": "CloudTools GmbH",
+      "vat_id": "DE298417523",
+      "endpoint_id": {
+        "scheme": "9930",
+        "value": "DE298417523"
+      },
+      "address": {
+        "street": "Friedrichstr. 88",
+        "city": "Berlin",
+        "postal_code": "10117",
+        "country": "DE"
+      },
+      "contact": {
+        "name": "Billing Ops",
+        "phone": "+49-30-5550192",
+        "email": "billing@cloudtools.de"
+      }
+    },
+    "buyer": {
+      "name": "Mittelstand Maschinenbau AG",
+      "vat_id": "DE129483710",
+      "endpoint_id": {
+        "scheme": "0204",
+        "value": "04011000-12345-03"
+      },
+      "address": {
+        "street": " Maximilianstr. 12",
+        "city": "Munich",
+        "postal_code": "80539",
+        "country": "DE"
+      }
+    },
+    "payment": {
+      "means_code": "58",
+      "iban": "DE89370400440532013000"
+    },
+    "lines": [
+      {
+        "id": "1",
+        "name": "Annual B2B SaaS Platform Subscription",
+        "quantity": 1,
+        "unit_code": "C62",
+        "net_unit_price": 1200.0,
+        "vat_category": "S",
+        "vat_rate": 19
+      }
+    ]
+  }
+}
