@@ -1,10 +1,12 @@
 {
-  "target_profile": "xrechnung-3.0.2",
+  "target_profile": "xrechnung-3.0",
   "invoice": {
     "number": "INV-2027-0042",
     "issue_date": "2027-01-04",
+    "due_date": "2027-01-18",
     "currency": "EUR",
     "buyer_reference": "04011000-12345-03",
+    "order_reference": "PO-2027-991",
     "seller": {
       "name": "CloudTools GmbH",
       "vat_id": "DE298417523",
@@ -32,7 +34,7 @@
         "value": "04011000-12345-03"
       },
       "address": {
-        "street": " Maximilianstr. 12",
+        "street": "Maximilianstr. 12",
         "city": "Munich",
         "postal_code": "80539",
         "country": "DE"
@@ -48,7 +50,25 @@
         "name": "Annual B2B SaaS Platform Subscription",
         "quantity": 1,
         "unit_code": "C62",
-        "net_unit_price": 1200.0,
+        "net_unit_price": "1200.00",
+        "vat_category": "S",
+        "vat_rate": 19
+      },
+      {
+        "id": "2",
+        "name": "Printed E-Invoicing Implementation Guide",
+        "quantity": 2,
+        "unit_code": "C62",
+        "net_unit_price": "25.50",
+        "vat_category": "S",
+        "vat_rate": 7
+      }
+    ],
+    "allowances_charges": [
+      {
+        "is_charge": false,
+        "amount": "100.00",
+        "reason": "Annual prepay discount",
         "vat_category": "S",
         "vat_rate": 19
       }

@@ -1,0 +1,55 @@
+{
+  "target_profile": "peppol-bis-3.0",
+  "invoice": {
+    "number": "EU-RC-2027-0019",
+    "issue_date": "2027-02-01",
+    "due_date": "2027-02-15",
+    "currency": "EUR",
+    "order_reference": "BE-PO-774",
+    "seller": {
+      "name": "CloudTools GmbH",
+      "vat_id": "DE298417523",
+      "endpoint_id": {
+        "scheme": "9930",
+        "value": "DE298417523"
+      },
+      "address": {
+        "street": "Friedrichstr. 88",
+        "city": "Berlin",
+        "postal_code": "10117",
+        "country": "DE"
+      }
+    },
+    "buyer": {
+      "name": "Antwerp Logistics NV",
+      "vat_id": "BE0403170701",
+      "endpoint_id": {
+        "scheme": "0208",
+        "value": "0403170701"
+      },
+      "address": {
+        "street": "Meir 24",
+        "city": "Antwerpen",
+        "postal_code": "2000",
+        "country": "BE"
+      }
+    },
+    "payment": {
+      "means_code": "58",
+      "iban": "DE89370400440532013000"
+    },
+    "lines": [
+      {
+        "id": "1",
+        "name": "Cross-Border Systems Architecture Consulting",
+        "quantity": 10,
+        "unit_code": "HUR",
+        "net_unit_price": "95.00",
+        "vat_category": "AE",
+        "vat_rate": 0,
+        "exemption_reason_code": "VATEX-EU-AE",
+        "exemption_reason": "Reverse charge pursuant to Art. 196 Council Directive 2006/112/EC"
+      }
+    ]
+  }
+}

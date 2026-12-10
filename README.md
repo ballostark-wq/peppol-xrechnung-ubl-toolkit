@@ -1,45 +1,70 @@
-# Peppol BIS 3.0 (v3.1.0) & German XRechnung 3.0.2 JSON-to-UBL 2.1 Toolkit (`n8n` + CLI)
+# Peppol BIS Billing 3.0 & German XRechnung 3.0.2 Offline UBL 2.1 Toolkit
 
-Stateless developer CLI, sample fixtures, and **import-ready `n8n` automation workflows** for European **CEN EN 16931** B2B/B2G e-invoicing mandates (**Germany Jan 2027 XRechnung 3.0.2 / ZUGFeRD**, **Belgium B2B Peppol `0208`**, **France Factur-X / UBL**).
+**100% Free & Offline Open-Source CLI + Library (`MIT License` · `No API Key Required` · `Zero Telemetry` · `Zero External Dependencies`)**
 
-- **1-Click Live Browser Compiler & XML Auditor**: [https://invoicespec-edge.pages.dev](https://invoicespec-edge.pages.dev)
-- **Get Instant `$9/mo` Edge API Key (2,500 calls/mo · Zero Data Retention)**: [Subscribe via Polar.sh (`$9/mo`)](https://buy.polar.sh/polar_cl_oB1D7unAGjreCKltt7Zbsk95pKOgMaBj337IT3h3v8h)
+Deterministic **JSON-to-OASIS UBL 2.1 XML compiler** and **offline CEN EN 16931 / Peppol BIS Billing 3.0 / German KoSIT XRechnung 3.0.2 business-rule validator**, implemented in **both Python 3 standard library (`peppol_toolkit.py`) and Node.js standard library (`bin/invoicespec.mjs`)**.
 
-## Ready-to-Import `n8n` Workflows (`Workflows -> Import from File`)
+Every command in this repository runs **100% locally offline on your machine or CI runner** with zero network calls, zero third-party packages to audit, and zero API keys.
 
-1. **[`integrations/n8n-stripe-to-xrechnung.json`](integrations/n8n-stripe-to-xrechnung.json)** — Listens to Stripe `invoice.paid` webhooks, normalizes zero-decimal currencies (`KRW`/`JPY`), mixed VAT (`19%` + `7%`), and `BR-27` discount lines, compiles/validates OASIS UBL 2.1 XML via `InvoiceSpec Edge`, and packages a binary `.xml` attachment (with Slack/Ops error routing on `422` Schematron findings). Includes pinned test payload!
-2. **[`integrations/n8n-ubl-xml-inbound-auditor.json`](integrations/n8n-ubl-xml-inbound-auditor.json)** — Audits inbound vendor UBL `<Invoice>` & `<CreditNote>` (`381`) XMLs against `PEPPOL-COMMON-R062`, `BR-DE-15/16`, `BR-CO-14`, and ISO 7064 `IBAN-MOD97` before posting normalized JSON to your ERP.
-3. **[`docs/TROUBLESHOOTING-EN16931-XRECHNUNG.md`](docs/TROUBLESHOOTING-EN16931-XRECHNUNG.md)** — Exact JSON/XML fixes for `BR-DE-15`, `BR-DE-16` (`BT-32` Steuernummer `FC`), `BR-27` negative unit prices, `BR-CO-14` mixed-VAT rounding drift, and `PEPPOL-COMMON-R062`.
-
-## Why Developers Use InvoiceSpec Edge Instead of €50–€495/mo Enterprise Gateways
-
-| Capability | Legacy E-Invoice APIs | DIY Open-Source Java phive / KoSIT | **InvoiceSpec Edge (`$9/mo`)** |
-| :--- | :--- | :--- | :--- |
-| **Monthly Cost** | €50 – €495 / mo + setup fee | JVM server RAM ($15–$40/mo VPS) | **`$9 / month` flat (Cancel anytime)** |
-| **GDPR / Data Retention** | Stores customer invoices (DPA required) | Self-hosted maintenance burden | **100% Stateless Edge (`0 bytes` stored)** |
-| **Rule Coverage** | Varies by tier | Validation only (no JSON compiler) | **Peppol v3.1.0 + KoSIT 3.0.2 + CreditNote `381` + `BT-32` FC** |
-| **JSON -> UBL 2.1 Compiler** | Complex XML mapping required | None | **`POST /api/v1/convert` from Stripe/ERP JSON** |
-
-## 30-Second CLI Quickstart
+## 3-Second Offline Quickstart (No API Key, No `npm install` / `pip install`)
 
 ```bash
 git clone https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit.git
 cd peppol-xrechnung-ubl-toolkit
 
-# 1) Offline structural pre-check (Free)
-node bin/invoicespec.mjs precheck fixtures/xrechnung-de-2027.json
+# 1) Run built-in offline compliance self-tests (Python 3 or Node.js)
+python3 peppol_toolkit.py --selftest
+node bin/invoicespec.mjs --selftest
 
-# 2) Full EN 16931 + BR-DE-01..26 Schematron validation & UBL 2.1 XML compilation
-node bin/invoicespec.mjs convert fixtures/xrechnung-de-2027.json --key ISPEC-YOUR-KEY
+# 2) Compile JSON -> standards-compliant German XRechnung 3.0 / Peppol BIS 3.0 UBL 2.1 XML locally
+python3 peppol_toolkit.py compile fixtures/xrechnung-de-2027.json -o /tmp/invoice.xml
+python3 peppol_toolkit.py compile fixtures/peppol-bis3-reverse-charge-ae.json -o /tmp/peppol-ae.xml
+
+# 3) Validate any UBL 2.1 <Invoice> or <CreditNote> XML offline (non-zero exit code on rule violations)
+python3 peppol_toolkit.py validate fixtures/xrechnung-de-sample.xml --strict-leitweg
+node bin/invoicespec.mjs validate fixtures/xrechnung-de-sample.xml --json
+
+# 4) Offline checksum verification for SEPA IBAN, German Leitweg-ID (Mod 97-10), and Belgian 0208 KBO
+python3 peppol_toolkit.py check-id leitweg 04011000-12345-25
+python3 peppol_toolkit.py check-id kbo0208 0403170701
+python3 peppol_toolkit.py check-id iban DE89370400440532013000
 ```
 
-### Related Zero-Retention Developer & CFO Tools by BalloStark Labs
-- **[MoR Payout & SaaS Tax CSV Studio](https://mor-payout-pro.pages.dev)** — Compare Polar vs. Paddle vs. Lemon Squeezy vs. Stripe fees & reconcile multi-platform VAT CSVs locally (`$15` Lifetime).
-- **[CleanTable Pro](https://cleantable-pro.pages.dev)** — Convert complex merged `rowspan`/`colspan` HTML financial tables into Excel UTF-8 BOM CSV & Notion Markdown locally ([Chrome Web Store](https://chromewebstore.google.com/detail/cleantable-pro-table-to-c/pnlnbomogjpbdnmbejikleglnnciijjo)).
-- **[SafeShare Mask Pro](https://safeshare-mask-pro.pages.dev)** — Blur or replace Stripe revenue, IBANs, emails & `sk_live` API keys with demo dummy data during screen shares ([Chrome Web Store](https://chromewebstore.google.com/detail/safeshare-mask-pro-screen/lmkcnabfnndliggmndhlfkhfainokada)).
+## What Runs 100% Locally Offline (MIT Open-Source Core)
 
-## Live Browser Validator & Stateless Edge API
+1. **Deterministic JSON → OASIS UBL 2.1 XML Compiler (`compile`)**:
+   - Emits clean OASIS UBL 2.1 `<Invoice>` (`380`, `384`, `389`) and `<CreditNote>` (`381`) XML with zero empty tags (`PEPPOL-EN16931-R008`).
+   - Built-in specification profiles for **German XRechnung 3.0** (`urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0`, ready for the `2027-01-01` German B2B e-invoicing mandate) and **Peppol BIS Billing 3.0** (`urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0`).
+   - Exact `ROUND_HALF_UP` decimal monetary math (`decimal.Decimal` in Python / `BigInt` cents in Node.js) across mixed VAT buckets (`19%` + `7%`), document/line `AllowanceCharge` (`BG-20`/`BG-21`), Reverse Charge (`AE`), Exempt (`E`), Zero-rated (`Z`), and German `Steuernummer` (`BT-32`, `TaxScheme=FC`).
+2. **Offline EN 16931 / XRechnung / Peppol Business-Rule Validator (`validate`)**:
+   - Rejects DTD / XXE entity payloads safely before XML parsing.
+   - Audits `CustomizationID`/`ProfileID` (`BR-01`), mandatory XRechnung seller contact (`BR-DE-2`, `BR-DE-5..7`), seller VAT/FC tax registration (`BR-DE-16`), `BuyerReference` / `OrderReference` (`BR-DE-15` / `PEPPOL-EN16931-R003`), German **Leitweg-ID** ISO 7064 Mod 97-10 check digits, electronic address `@schemeID` (`PEPPOL-EN16931-R010/R020`), Belgian **KBO/BCE `0208`** Mod-97 checksum (`PEPPOL-COMMON-R062`), non-negative unit prices (`BR-27`), full monetary cross-checks (`BR-CO-10` through `BR-CO-17`), VAT category constraints (`BR-S-*`, `BR-Z-*`, `BR-E-*`, `BR-AE-*`), and SEPA **IBAN** ISO 13616 Mod-97 checksums (`BR-DE-19`).
+3. **Python Library API**:
+   ```python
+   import json
+   from peppol_toolkit import compile_ubl_xml, validate_ubl_xml
 
-- Interactive Playground & EN 16931 Pre-Flight Validator: https://invoicespec-edge.pages.dev
-- Germany 2027 XRechnung 3.0.2 Guide: https://invoicespec-edge.pages.dev/germany-xrechnung-2027-api.html
-- Peppol BIS 3.0 JSON-to-UBL Guide: https://invoicespec-edge.pages.dev/peppol-bis-3-json-to-ubl-api.html
+   payload = json.load(open("fixtures/xrechnung-de-2027.json", encoding="utf-8"))
+   ubl_xml = compile_ubl_xml(payload)
+   report = validate_ubl_xml(ubl_xml, strict_leitweg=True)
+   assert report["valid"], report["errors"]
+   ```
+
+## Repository Structure
+
+- `peppol_toolkit.py` — Standalone Python 3 stdlib CLI & importable library (`--selftest`, `compile`, `validate`, `check-id`).
+- `bin/invoicespec.mjs` — Standalone Node.js ESM stdlib CLI (`--selftest`, `compile`, `validate`, `precheck`).
+- `fixtures/xrechnung-de-2027.json` — Mixed-VAT (`19%` + `7%`) German XRechnung 3.0 B2B/B2G invoice fixture with valid Mod 97-10 Leitweg-ID.
+- `fixtures/peppol-bis3-reverse-charge-ae.json` — Cross-border DE → BE (`0208` KBO) Peppol BIS Billing 3.0 Reverse Charge (`AE`) fixture.
+- `fixtures/xrechnung-de-sample.xml` — Ready-to-validate OASIS UBL 2.1 XML sample.
+- `docs/TROUBLESHOOTING-EN16931-XRECHNUNG.md` — Engineering reference for resolving common EN 16931 & KoSIT rejection codes.
+- `integrations/` — Reference `n8n` workflow templates.
+
+## Open-Core Scope & Optional Managed Webhook API
+
+- **Always Free & Local (`MIT` Open-Source)**: Local JSON-to-UBL 2.1 compilation, offline EN 16931 / XRechnung 3.0 / Peppol BIS 3.0 core rule & checksum validation, fixtures, and CI/pre-commit execution require **no account and no API key**.
+- **Optional Managed Cloud Webhook & Batch API ([InvoiceSpec Edge](https://invoicespec-edge.pages.dev))**: For no-code/low-code teams (`n8n`, `Make`, `Zapier`, serverless webhooks) that prefer a zero-install stateless HTTPS webhook endpoint, multi-country full Schematron updates (DE/BE/FR), and browser interactive auditing without running a local Python/Node runtime (`--cloud` opt-in flag; `$9/mo`).
+
+## License
+
+Released under the [MIT License](LICENSE).

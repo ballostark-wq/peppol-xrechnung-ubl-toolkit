@@ -2,8 +2,7 @@
 
 Instant diagnostic reference for the 10 most common Schematron & KoSIT rejections in European B2B/B2G e-invoicing (**Germany Jan 2027 mandate**, **Belgium Peppol 0208**, **France Factur-X / UBL**).
 
-- **Test & Fix Any XML/JSON Live in Browser**: [https://invoicespec-edge.pages.dev](https://invoicespec-edge.pages.dev)
-- **Stateless Edge Validation & JSON-to-UBL Compiler API (`$9/mo`)**: [Get API Key on Polar.sh](https://buy.polar.sh/polar_cl_oB1D7unAGjreCKltt7Zbsk95pKOgMaBj337IT3h3v8h)
+- **100% Offline CLI Validation**: `python3 peppol_toolkit.py validate your-invoice.xml --strict-leitweg`
 
 ## Top 10 Production Schematron Errors & Exact Fixes
 
@@ -18,7 +17,7 @@ Instant diagnostic reference for the 10 most common Schematron & KoSIT rejection
 | **`PEPPOL-EN16931-R008`** | XML Syntax | Empty self-closing or whitespace-only tag (e.g. `<cbc:DueDate/>` or `<cbc:BuyerReference></cbc:BuyerReference>`). | Omit optional tags completely when values are null/empty. |
 | **`BR-CO-13`** | `BT-109` | Document-level `<cac:AllowanceCharge>` discount not subtracted from `TaxExclusiveAmount`. | Enforce `TaxExclusiveAmount = LineExtensionAmount - AllowanceTotalAmount + ChargeTotalAmount`. |
 | **`BR-AE-02` / `BR-AE-05`** | `BT-119` | Cross-border EU Reverse Charge (`AE`) line carries non-zero VAT % or missing Buyer VAT ID (`BT-48`). | Set `vat_category: "AE"`, `vat_rate: 0`, `TaxExemptionReasonCode: "VATEX-EU-AE"`, and include both `seller.vat_id` and `buyer.vat_id`. |
-| **`BR-DE-19`** | `BT-84` | SEPA Credit Transfer (`PaymentMeansCode = 58`) IBAN failed ISO 7064 Mod-97 checksum. | Pre-validate IBAN via `POST /api/v1/identifiers/check` before generating final UBL XML. |
+| **`BR-DE-19`** | `BT-84` | SEPA Credit Transfer (`PaymentMeansCode = 58`) IBAN failed ISO 7064 Mod-97 checksum. | Pre-validate IBAN locally via `python3 peppol_toolkit.py check-id iban <IBAN>` before generating final UBL XML. |
 
 ## Import Ready-to-Run `n8n` Workflows
 

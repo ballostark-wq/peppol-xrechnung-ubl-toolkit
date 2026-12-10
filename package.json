@@ -1,22 +1,26 @@
 {
   "name": "peppol-xrechnung-ubl-toolkit",
-  "version": "1.0.0",
-  "description": "Zero-dependency CLI & n8n/GitHub Actions toolkit for EU EN 16931, Peppol BIS Billing 3.0 (v3.1.0) & German XRechnung 3.0.2 JSON-to-UBL 2.1 e-invoicing.",
+  "version": "2.0.0",
+  "description": "100% offline, zero-dependency, zero-API-key CLI & library (Python 3 + Node.js) for EU EN 16931, Peppol BIS Billing 3.0 & German XRechnung 3.0.2 JSON-to-UBL 2.1 compilation and validation.",
   "type": "module",
   "bin": {
-    "invoicespec": "./bin/invoicespec.mjs"
+    "invoicespec": "./bin/invoicespec.mjs",
+    "peppol-toolkit": "./bin/invoicespec.mjs"
+  },
+  "scripts": {
+    "test": "node bin/invoicespec.mjs --selftest"
   },
   "keywords": [
     "peppol",
     "xrechnung",
     "en16931",
     "ubl-2-1",
-    "e-invoicing",
+    "einvoicing",
     "zugferd",
     "germany-e-invoice-2027",
     "belgium-peppol",
-    "n8n"
+    "offline-cli"
   ],
-  "homepage": "https://invoicespec-edge.pages.dev",
+  "homepage": "https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit",
   "license": "MIT"
 }
