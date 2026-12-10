@@ -37,3 +37,9 @@ node bin/invoicespec.mjs convert fixtures/xrechnung-de-2027.json --key ISPEC-YOU
 - **[MoR Payout & SaaS Tax CSV Studio](https://mor-payout-pro.pages.dev)** — Compare Polar vs. Paddle vs. Lemon Squeezy vs. Stripe fees & reconcile multi-platform VAT CSVs locally (`$15` Lifetime).
 - **[CleanTable Pro](https://cleantable-pro.pages.dev)** — Convert complex merged `rowspan`/`colspan` HTML financial tables into Excel UTF-8 BOM CSV & Notion Markdown locally ([Chrome Web Store](https://chromewebstore.google.com/detail/cleantable-pro-table-to-c/pnlnbomogjpbdnmbejikleglnnciijjo)).
 - **[SafeShare Mask Pro](https://safeshare-mask-pro.pages.dev)** — Blur or replace Stripe revenue, IBANs, emails & `sk_live` API keys with demo dummy data during screen shares ([Chrome Web Store](https://chromewebstore.google.com/detail/safeshare-mask-pro-screen/lmkcnabfnndliggmndhlfkhfainokada)).
+
+## Live Browser Validator & Stateless Edge API
+
+- Interactive Playground & EN 16931 Pre-Flight Validator: https://invoicespec-edge.pages.dev
+- Germany 2027 XRechnung 3.0.2 Guide: https://invoicespec-edge.pages.dev/germany-xrechnung-2027-api.html
+- Peppol BIS 3.0 JSON-to-UBL Guide: https://invoicespec-edge.pages.dev/peppol-bis-3-json-to-ubl-api.html
