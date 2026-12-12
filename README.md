@@ -6,6 +6,23 @@ Deterministic **JSON-to-OASIS UBL 2.1 XML compiler** and **offline CEN EN 16931 
 
 Every command in this repository runs **100% locally offline on your machine or CI runner** with zero network calls, zero third-party packages to audit, and zero API keys.
 
+
+## Instant Zero-Install Execution (`npx` · `uvx` · `pip` — Zero Dependencies)
+
+Run directly from GitHub without cloning or installing any third-party packages:
+
+```bash
+# Node.js 18+ (Zero-install one-liner via npx)
+npx --yes github:ballostark-wq/peppol-xrechnung-ubl-toolkit --selftest
+
+# Python 3.9+ (Install CLI globally via pipx / uv / pip directly from Git)
+pip install git+https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit.git
+invoicespec-cli --selftest
+```
+
+> **Need a Zero-Install Browser GUI, Chrome Extension, or Hosted REST API for Non-CLI Teammates?**
+> Companion Pro Edition: **[https://invoicespec-edge.pages.dev](https://invoicespec-edge.pages.dev)** — *Stateless Cloudflare Edge REST API (2,500 calls/mo, $9/mo or $79/yr), n8n/Make Webhook Kit & Printable EN 16931 Compliance Audit Certificates*. (This CLI repository itself remains 100% free, offline, and MIT-licensed forever.)
+
 ## 3-Second Offline Quickstart (No API Key, No `npm install` / `pip install`)
 
 ```bash

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peppol-xrechnung-ubl-toolkit"
+version = "2.1.0"
+description = "Zero-dependency offline CEN EN 16931, Peppol BIS Billing 3.0 & German XRechnung 3.0.2 validator and JSON-to-UBL 2.1 XML compiler (Python 3 & Node.js stdlib)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "BalloStark Labs"}]
+keywords = ["peppol", "xrechnung", "en16931", "ubl", "e-invoicing", "einvoicing", "leitweg-id", "iban", "xml-validator", "cli"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit"
+"Browser Studio & Team Edition" = "https://invoicespec-edge.pages.dev"
+
+[project.scripts]
+invoicespec-cli = "peppol_toolkit:main"
+
+[tool.setuptools]
+py-modules = ["peppol_toolkit"]
