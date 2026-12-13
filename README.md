@@ -82,6 +82,17 @@ python3 peppol_toolkit.py check-id iban DE89370400440532013000
 - **Always Free & Local (`MIT` Open-Source)**: Local JSON-to-UBL 2.1 compilation, offline EN 16931 / XRechnung 3.0 / Peppol BIS 3.0 core rule & checksum validation, fixtures, and CI/pre-commit execution require **no account and no API key**.
 - **Optional Managed Cloud Webhook & Batch API ([InvoiceSpec Edge](https://invoicespec-edge.pages.dev))**: For no-code/low-code teams (`n8n`, `Make`, `Zapier`, serverless webhooks) that prefer a zero-install stateless HTTPS webhook endpoint, multi-country full Schematron updates (DE/BE/FR), and browser interactive auditing without running a local Python/Node runtime (`--cloud` opt-in flag; `$9/mo`).
 
+## Remote MCP Server (Streamable HTTP · Claude Code / Cursor / Official MCP Registry)
+
+Registry ID: **`io.github.ballostark-wq/peppol-xrechnung-ubl-mcp`** (`https://invoicespec-edge.pages.dev/mcp`)
+
+Connect any MCP client directly over stateless Streamable HTTP (`validate_en16931_einvoice_xml` + `compile_json_to_peppol_ubl`, `0` bytes retained):
+
+```bash
+# Claude Code 1-line remote MCP setup
+claude mcp add --transport http peppol-xrechnung-ubl-mcp https://invoicespec-edge.pages.dev/mcp
+```
+
 ## License
 
 Released under the [MIT License](LICENSE).

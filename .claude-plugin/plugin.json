@@ -1,0 +1,24 @@
+{
+  "name": "peppol-xrechnung-ubl-mcp",
+  "displayName": "EN 16931, Peppol BIS 3.0 & XRechnung UBL E-Invoice",
+  "version": "2.2.0",
+  "description": "Stateless CEN EN 16931, Peppol BIS 3.0 & German XRechnung 3.0.2 XML validator and UBL 2.1 compiler.",
+  "author": {
+    "name": "Seok Hoon Hong (BalloStark)",
+    "email": "ballostark@gmail.com",
+    "url": "https://github.com/ballostark-wq"
+  },
+  "homepage": "https://invoicespec-edge.pages.dev",
+  "repository": "https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "peppol",
+    "xrechnung",
+    "en16931",
+    "ubl",
+    "einvoicing",
+    "leitweg-id"
+  ],
+  "defaultEnabled": true
+}

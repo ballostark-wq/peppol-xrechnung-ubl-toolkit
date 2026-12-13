@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ballostark-wq/peppol-xrechnung-ubl-mcp",
+  "title": "EN 16931, Peppol BIS 3.0 & XRechnung UBL E-Invoice",
+  "description": "Stateless CEN EN 16931, Peppol BIS 3.0 & German XRechnung 3.0.2 XML validator and UBL 2.1 compiler.",
+  "version": "2.2.0",
+  "websiteUrl": "https://invoicespec-edge.pages.dev",
+  "icons": [
+    {
+      "src": "https://invoicespec-edge.pages.dev/assets/logo128.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "128x128"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://invoicespec-edge.pages.dev/mcp"
+    }
+  ]
+}

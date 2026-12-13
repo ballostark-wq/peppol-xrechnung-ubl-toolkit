@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "peppol-xrechnung-ubl-mcp": {
+      "type": "http",
+      "url": "https://invoicespec-edge.pages.dev/mcp"
+    }
+  }
+}
