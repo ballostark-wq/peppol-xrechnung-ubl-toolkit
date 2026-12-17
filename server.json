@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ballostark-wq/peppol-xrechnung-ubl-mcp",
-  "title": "EN 16931, Peppol BIS 3.0 & XRechnung UBL E-Invoice",
-  "description": "Stateless CEN EN 16931, Peppol BIS 3.0 & German XRechnung 3.0.2 XML validator and UBL 2.1 compiler.",
-  "version": "2.2.0",
-  "websiteUrl": "https://invoicespec-edge.pages.dev",
+  "title": "InvoiceSpec Edge MCP — Stateless EN 16931, Peppol BIS 3.0 & XRechnung Validator",
+  "description": "Validate UBL 2.1, CII, Peppol BIS 3.0 & XRechnung XML e-invoices with zero server data retention.",
+  "version": "2.3.0",
+  "websiteUrl": "https://invoicespec.app",
   "icons": [
     {
-      "src": "https://invoicespec-edge.pages.dev/assets/logo128.png",
+      "src": "https://invoicespec.app/assets/logo128.png",
       "mimeType": "image/png",
       "sizes": [
         "128x128"
@@ -21,7 +21,31 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://invoicespec-edge.pages.dev/mcp"
+      "url": "https://invoicespec.app/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tagline": "Validate UBL 2.1, CII, Peppol BIS 3.0, and German XRechnung XML e-invoices directly from AI agents with zero server data retention.",
+      "coreDescription": "InvoiceSpec Edge MCP lets Claude, Cursor, and automated finance workflows validate European B2B/B2G e-invoice XML files against EN 16931, Peppol BIS 3.0, and XRechnung rules in real time. Runs statelessly with zero invoice storage—ideal for developers, ERP integrators, and EU accounting teams preparing for mandatory e-invoicing deadlines. Free single-file validation via web & MCP; paid tiers ($9 / $49 / $149) unlock batch validation, structured error remediation, local PDF/JSON compliance reports, and team licenses.",
+      "keywords": [
+        "e-invoice",
+        "EN 16931",
+        "Peppol BIS 3.0",
+        "XRechnung",
+        "UBL 2.1",
+        "CII",
+        "Schematron",
+        "EU VAT",
+        "XML validator",
+        "stateless",
+        "finance"
+      ],
+      "examplePrompts": [
+        "Validate this XRechnung XML against EN 16931 and list every failing business rule with line-level fix guidance.",
+        "Check whether this UBL 2.1 invoice passes Peppol BIS 3.0 mandatory tax and participant ID rules.",
+        "Audit these EU B2B XML invoices for missing mandatory fields before submitting to our Peppol Access Point."
+      ]
+    }
+  }
 }

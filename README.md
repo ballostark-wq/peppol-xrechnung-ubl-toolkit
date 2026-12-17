@@ -21,7 +21,7 @@ invoicespec-cli --selftest
 ```
 
 > **Need a Zero-Install Browser GUI, Chrome Extension, or Hosted REST API for Non-CLI Teammates?**
-> Companion Pro Edition: **[https://invoicespec-edge.pages.dev](https://invoicespec-edge.pages.dev)** — *Stateless Cloudflare Edge REST API (2,500 calls/mo, $9/mo or $79/yr), n8n/Make Webhook Kit & Printable EN 16931 Compliance Audit Certificates*. (This CLI repository itself remains 100% free, offline, and MIT-licensed forever.)
+> Companion Pro Edition: **[https://invoicespec.app](https://invoicespec.app)** — *Stateless Cloudflare Edge REST API (2,500 calls/mo, $9/mo or $79/yr), n8n/Make Webhook Kit & Printable EN 16931 Compliance Audit Certificates*. (This CLI repository itself remains 100% free, offline, and MIT-licensed forever.)
 
 ## 3-Second Offline Quickstart (No API Key, No `npm install` / `pip install`)
 
@@ -80,18 +80,23 @@ python3 peppol_toolkit.py check-id iban DE89370400440532013000
 ## Open-Core Scope & Optional Managed Webhook API
 
 - **Always Free & Local (`MIT` Open-Source)**: Local JSON-to-UBL 2.1 compilation, offline EN 16931 / XRechnung 3.0 / Peppol BIS 3.0 core rule & checksum validation, fixtures, and CI/pre-commit execution require **no account and no API key**.
-- **Optional Managed Cloud Webhook & Batch API ([InvoiceSpec Edge](https://invoicespec-edge.pages.dev))**: For no-code/low-code teams (`n8n`, `Make`, `Zapier`, serverless webhooks) that prefer a zero-install stateless HTTPS webhook endpoint, multi-country full Schematron updates (DE/BE/FR), and browser interactive auditing without running a local Python/Node runtime (`--cloud` opt-in flag; `$9/mo`).
+- **Optional Managed Cloud Webhook & Batch API ([InvoiceSpec Edge](https://invoicespec.app))**: For no-code/low-code teams (`n8n`, `Make`, `Zapier`, serverless webhooks) that prefer a zero-install stateless HTTPS webhook endpoint, multi-country full Schematron updates (DE/BE/FR), and browser interactive auditing without running a local Python/Node runtime (`--cloud` opt-in flag; `$9/mo`).
 
 ## Remote MCP Server (Streamable HTTP · Claude Code / Cursor / Official MCP Registry)
 
-Registry ID: **`io.github.ballostark-wq/peppol-xrechnung-ubl-mcp`** (`https://invoicespec-edge.pages.dev/mcp`)
+Registry ID: **`io.github.ballostark-wq/peppol-xrechnung-ubl-mcp`** (`https://invoicespec.app/mcp`)
 
 Connect any MCP client directly over stateless Streamable HTTP (`validate_en16931_einvoice_xml` + `compile_json_to_peppol_ubl`, `0` bytes retained):
 
 ```bash
 # Claude Code 1-line remote MCP setup
-claude mcp add --transport http peppol-xrechnung-ubl-mcp https://invoicespec-edge.pages.dev/mcp
+claude mcp add --transport http peppol-xrechnung-ubl-mcp https://invoicespec.app/mcp
 ```
+
+**Example MCP Prompts:**
+- *"Validate this XRechnung XML against EN 16931 and list every failing business rule with line-level fix guidance."*
+- *"Check whether this UBL 2.1 invoice passes Peppol BIS 3.0 mandatory tax and participant ID rules."*
+- *"Audit these EU B2B XML invoices for missing mandatory fields before submitting to our Peppol Access Point."*
 
 ## License
 
