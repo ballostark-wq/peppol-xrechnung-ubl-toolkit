@@ -20,8 +20,8 @@ pip install git+https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit.gi
 invoicespec-cli --selftest
 ```
 
-> **Need a Zero-Install Browser GUI, Chrome Extension, or Hosted REST API for Non-CLI Teammates?**
-> Companion Pro Edition: **[https://invoicespec.app](https://invoicespec.app)** — *Stateless Cloudflare Edge REST API (2,500 calls/mo, $9/mo or $79/yr), n8n/Make Webhook Kit & Printable EN 16931 Compliance Audit Certificates*. (This CLI repository itself remains 100% free, offline, and MIT-licensed forever.)
+> **Need a Zero-Install Browser Studio, Batch XML Auditor, or Stateless Edge REST/MCP API for Teammates?**
+> Companion Web & Edge API Edition: **[https://invoicespec.app](https://invoicespec.app)** — *Free ($0) single-file browser validator · $5 24-Hour Instant Pass (no subscription) · Starter ($9/mo or $79/yr · Save 27%, 2,500 API calls/mo) · Pro Team ($49/mo or $390/yr · Save 34%, up to 5 seats & 24h SLA) · Business Bundle ($149/mo or $1,190/yr · Save 33%, unlimited internal seats & full 4-tool CFO/Privacy suite)*. Key Activation: **[https://invoicespec.app/activate](https://invoicespec.app/activate)** · Support: **[hello@invoicespec.app](mailto:hello@invoicespec.app)**. *(This CLI repository itself remains 100% free, offline, and MIT-licensed forever.)*
 
 ## 3-Second Offline Quickstart (No API Key, No `npm install` / `pip install`)
 
@@ -80,7 +80,7 @@ python3 peppol_toolkit.py check-id iban DE89370400440532013000
 ## Open-Core Scope & Optional Managed Webhook API
 
 - **Always Free & Local (`MIT` Open-Source)**: Local JSON-to-UBL 2.1 compilation, offline EN 16931 / XRechnung 3.0 / Peppol BIS 3.0 core rule & checksum validation, fixtures, and CI/pre-commit execution require **no account and no API key**.
-- **Optional Managed Cloud Webhook & Batch API ([InvoiceSpec Edge](https://invoicespec.app))**: For no-code/low-code teams (`n8n`, `Make`, `Zapier`, serverless webhooks) that prefer a zero-install stateless HTTPS webhook endpoint, multi-country full Schematron updates (DE/BE/FR), and browser interactive auditing without running a local Python/Node runtime (`--cloud` opt-in flag; `$9/mo`).
+- **Optional Managed Stateless Edge REST & MCP API ([InvoiceSpec Edge](https://invoicespec.app))**: For no-code/low-code and finance teams (`n8n`, `Make`, `Zapier`, CI/CD, AI agents) needing stateless HTTPS endpoints (`/api/v1/convert`, `/validate`, `/inspect`, `/mcp`), printable PDF/JSON EN 16931 compliance certificates, and multi-seat licensing (`--cloud` opt-in flag; `$5` one-time 24h Pass · Starter `$9/mo` or `$79/yr` · Pro Team `$49/mo` or `$390/yr` · Business Bundle `$149/mo` or `$1,190/yr`; activation at [https://invoicespec.app/activate](https://invoicespec.app/activate), engineering support via [hello@invoicespec.app](mailto:hello@invoicespec.app)).
 
 ## Remote MCP Server (Streamable HTTP · Claude Code / Cursor / Official MCP Registry)
 

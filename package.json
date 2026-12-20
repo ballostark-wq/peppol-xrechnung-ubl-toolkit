@@ -1,6 +1,6 @@
 {
   "name": "peppol-xrechnung-ubl-toolkit",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Zero-dependency offline CEN EN 16931, Peppol BIS Billing 3.0 & German XRechnung 3.0.2 validator and JSON-to-UBL 2.1 XML compiler (Python 3 & Node.js stdlib).",
   "type": "module",
   "bin": {
@@ -21,7 +21,7 @@
     "xml-validator",
     "cli"
   ],
-  "homepage": "https://github.com/ballostark-wq/peppol-xrechnung-ubl-toolkit#readme",
+  "homepage": "https://invoicespec.app/",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"

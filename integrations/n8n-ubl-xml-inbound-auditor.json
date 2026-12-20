@@ -21,7 +21,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://invoicespec-edge.pages.dev/api/v1/inspect",
+        "url": "https://invoicespec.app/api/v1/inspect",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [

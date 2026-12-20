@@ -3,7 +3,7 @@
   "name": "io.github.ballostark-wq/peppol-xrechnung-ubl-mcp",
   "title": "InvoiceSpec Edge MCP — Stateless EN 16931, Peppol BIS 3.0 & XRechnung Validator",
   "description": "Validate UBL 2.1, CII, Peppol BIS 3.0 & XRechnung XML e-invoices with zero server data retention.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "websiteUrl": "https://invoicespec.app",
   "icons": [
     {
@@ -27,7 +27,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "tagline": "Validate UBL 2.1, CII, Peppol BIS 3.0, and German XRechnung XML e-invoices directly from AI agents with zero server data retention.",
-      "coreDescription": "InvoiceSpec Edge MCP lets Claude, Cursor, and automated finance workflows validate European B2B/B2G e-invoice XML files against EN 16931, Peppol BIS 3.0, and XRechnung rules in real time. Runs statelessly with zero invoice storage—ideal for developers, ERP integrators, and EU accounting teams preparing for mandatory e-invoicing deadlines. Free single-file validation via web & MCP; paid tiers ($9 / $49 / $149) unlock batch validation, structured error remediation, local PDF/JSON compliance reports, and team licenses.",
+      "coreDescription": "InvoiceSpec Edge MCP lets Claude, Cursor, and automated finance workflows validate European B2B/B2G e-invoice XML files against EN 16931, Peppol BIS 3.0, and XRechnung rules in real time. Runs statelessly with zero invoice storage—ideal for developers, ERP integrators, and EU accounting teams preparing for mandatory e-invoicing deadlines. Free ($0) single-file validation via web & MCP; paid plans ($5 24h Instant Pass; Starter $9/mo or $79/yr; Pro Team $49/mo or $390/yr up to 5 seats & 24h SLA; Business Bundle $149/mo or $1,190/yr unlimited internal seats; support: hello@invoicespec.app) unlock batch validation, structured error remediation, local PDF/JSON compliance reports, and team licenses.",
       "keywords": [
         "e-invoice",
         "EN 16931",

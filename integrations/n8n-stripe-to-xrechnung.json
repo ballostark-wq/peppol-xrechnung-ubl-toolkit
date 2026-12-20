@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## InvoiceSpec Edge — Stateless EU E-Invoicing Pipeline\n1. Set environment variable `INVOICESPEC_API_KEY` (or paste your key in the HTTP Request node).\n2. Get an instant **$9/mo** Developer API Key (2,500 calls/mo, 0-byte retention): https://buy.polar.sh/polar_cl_oB1D7unAGjreCKltt7Zbsk95pKOgMaBj337IT3h3v8h\n3. Interactive Browser Debugger: https://invoicespec-edge.pages.dev",
+        "content": "## InvoiceSpec Edge — Stateless EU E-Invoicing Pipeline\n1. Set environment variable `INVOICESPEC_API_KEY` (or paste your key in the HTTP Request node).\n2. Plans & Instant Key ($5 24h Pass · Starter $9/mo or $79/yr · Pro Team $49/mo or $390/yr · Business Bundle $149/mo or $1,190/yr): https://invoicespec.app/#pricing\n3. Interactive Browser Studio & Activation: https://invoicespec.app (Support: hello@invoicespec.app)",
         "height": 190,
         "width": 540
       },
@@ -49,7 +49,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://invoicespec-edge.pages.dev/api/v1/convert",
+        "url": "https://invoicespec.app/api/v1/convert",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -126,7 +126,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Formats actionable EN 16931 / BR-DE Schematron fix hints for Slack or Billing Ops alert\nconst res = $input.first().json;\nconst findings = Array.isArray(res.findings) ? res.findings : [];\nconst report = findings.map(f => `[${f.rule_id} / ${f.business_term}] ${f.json_path}: ${f.message} -> Fix: ${f.fix_hint}`).join('\\n');\nreturn [{\n  json: {\n    status: 'SCHEMATRON_REJECTED',\n    http_error: res.error || null,\n    fatal_count: res.summary?.fatal_count ?? findings.length,\n    actionable_report: report || (res.error || 'Check X-License-Key subscription status at https://invoicespec-edge.pages.dev')\n  }\n}];"
+        "jsCode": "// Formats actionable EN 16931 / BR-DE Schematron fix hints for Slack or Billing Ops alert\nconst res = $input.first().json;\nconst findings = Array.isArray(res.findings) ? res.findings : [];\nconst report = findings.map(f => `[${f.rule_id} / ${f.business_term}] ${f.json_path}: ${f.message} -> Fix: ${f.fix_hint}`).join('\\n');\nreturn [{\n  json: {\n    status: 'SCHEMATRON_REJECTED',\n    http_error: res.error || null,\n    fatal_count: res.summary?.fatal_count ?? findings.length,\n    actionable_report: report || (res.error || 'Check X-License-Key subscription status at https://invoicespec.app/activate')\n  }\n}];"
       },
       "id": "a1b2c3d4-0007-4000-8000-000000000007",
       "name": "Format Schematron Fix Alert",

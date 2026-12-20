@@ -1,11 +1,11 @@
 {
   "name": "peppol-xrechnung-ubl-mcp",
   "displayName": "InvoiceSpec Edge MCP — Stateless EN 16931, Peppol BIS 3.0 & XRechnung Validator",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Validate UBL 2.1, CII, Peppol BIS 3.0, and German XRechnung XML e-invoices directly from AI agents with zero server data retention.",
   "author": {
     "name": "Seok Hoon Hong (BalloStark)",
-    "email": "ballostark@gmail.com",
+    "email": "hello@invoicespec.app",
     "url": "https://github.com/ballostark-wq"
   },
   "homepage": "https://invoicespec.app",

@@ -1134,7 +1134,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             payload["target_profile"] = args.profile
         if args.cloud:
             api_key = args.key or os.environ.get("INVOICESPEC_API_KEY", "")
-            base_url = os.environ.get("INVOICESPEC_API_URL", "https://invoicespec-edge.pages.dev/api/v1")
+            base_url = os.environ.get("INVOICESPEC_API_URL", "https://invoicespec.app/api/v1")
             res = optional_cloud_call("/convert", payload, api_key, base_url)
             print(json.dumps(res, indent=2))
             return 0 if res.get("valid", True) else 2
@@ -1158,7 +1158,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         xml_str = in_path.read_text(encoding="utf-8-sig")
         if args.cloud:
             api_key = args.key or os.environ.get("INVOICESPEC_API_KEY", "")
-            base_url = os.environ.get("INVOICESPEC_API_URL", "https://invoicespec-edge.pages.dev/api/v1")
+            base_url = os.environ.get("INVOICESPEC_API_URL", "https://invoicespec.app/api/v1")
             res = optional_cloud_call("/validate", {"xml": xml_str}, api_key, base_url)
             print(json.dumps(res, indent=2))
             return 0 if res.get("valid") else 2
