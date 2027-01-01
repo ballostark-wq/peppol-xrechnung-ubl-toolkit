@@ -3,7 +3,7 @@
   "name": "io.github.ballostark-wq/peppol-xrechnung-ubl-mcp",
   "title": "InvoiceSpec Edge MCP — Stateless EN 16931, Peppol BIS 3.0 & XRechnung Validator",
   "description": "Validate UBL 2.1, CII, Peppol BIS 3.0 & XRechnung XML e-invoices with zero server data retention.",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "websiteUrl": "https://invoicespec.app",
   "icons": [
     {
@@ -26,25 +26,25 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "tagline": "Validate UBL 2.1, CII, Peppol BIS 3.0, and German XRechnung XML e-invoices directly from AI agents with zero server data retention.",
-      "coreDescription": "InvoiceSpec Edge MCP lets Claude, Cursor, and automated finance workflows validate European B2B/B2G e-invoice XML files against EN 16931, Peppol BIS 3.0, and XRechnung rules in real time. Runs statelessly with zero invoice storage—ideal for developers, ERP integrators, and EU accounting teams preparing for mandatory e-invoicing deadlines. Free ($0) single-file validation via web & MCP; paid plans ($5 24h Instant Pass; Starter $9/mo or $79/yr; Pro Team $49/mo or $390/yr up to 5 seats & 24h SLA; Business Bundle $149/mo or $1,190/yr unlimited internal seats; support: hello@invoicespec.app) unlock batch validation, structured error remediation, local PDF/JSON compliance reports, and team licenses.",
+      "tagline": "Validate UBL 2.1, Factur-X/ZUGFeRD CII, Peppol BIS 3.0, and German XRechnung 3.0.2 XML e-invoices from AI agents with zero server data retention.",
+      "coreDescription": "InvoiceSpec Edge MCP lets Claude, Cursor, and automated finance workflows validate European B2B/B2G e-invoice XML files against CEN EN 16931, Peppol BIS 3.0, and German KoSIT XRechnung 3.0.2 (Jan 1, 2027 > EUR 800k mandate) plus ISO 20022 pain.001, Factur-X/ZUGFeRD, CBAM, and EAA WCAG 2.2 checks. Stateless zero-retention execution (readOnlyHint=true, destructiveHint=false). Free single-file XML validation; self-serve plans ($5 24h Pass; Starter $9/mo or $79/yr; Pro Team $49/mo or $390/yr up to 5 seats; Business Bundle $149/mo or $1,190/yr unlimited internal seats; support: hello@invoicespec.app).",
       "keywords": [
         "e-invoice",
         "EN 16931",
         "Peppol BIS 3.0",
         "XRechnung",
+        "ZUGFeRD",
+        "Factur-X",
         "UBL 2.1",
         "CII",
         "Schematron",
-        "EU VAT",
-        "XML validator",
-        "stateless",
-        "finance"
+        "ISO 20022",
+        "stateless"
       ],
       "examplePrompts": [
-        "Validate this XRechnung XML against EN 16931 and list every failing business rule with line-level fix guidance.",
-        "Check whether this UBL 2.1 invoice passes Peppol BIS 3.0 mandatory tax and participant ID rules.",
-        "Audit these EU B2B XML invoices for missing mandatory fields before submitting to our Peppol Access Point."
+        "Validate this German XRechnung 3.0.2 UBL XML and report any BR-DE-15 Leitweg-ID, BR-DE-02 seller contact, or BR-CO-15 cent-drift errors.",
+        "Audit this embedded Factur-X / ZUGFeRD 2.3 CII XML payload for EN 16931 tax-basis and grand-total parity.",
+        "Normalize this ISO 20022 pain.001.001.09 XML payment file for SWIFT Post-SR 2026 hybrid postal addresses and CtrlSum parity."
       ]
     }
   }
